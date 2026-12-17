@@ -18,7 +18,6 @@ import org.apache.commons.lang3.Strings;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
-import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,7 +52,7 @@ public class EducationCustomizationService {
     private CacheManager cacheManager;
 
     @Value("classpath:form/field.json")
-    private Resource fieldResource;
+    private org.springframework.core.io.Resource fieldResource;
 
     /**
      * 为已有组织补充教育行业扩展字段（幂等）
