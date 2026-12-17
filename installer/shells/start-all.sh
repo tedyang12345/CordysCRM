@@ -42,6 +42,10 @@ start_redis() {
 }
 
 start_mcp_after_cordys() {
+      if [ ! -f /app/mcp/cordys-crm-mcp-server.jar ]; then
+          log_info "未内置 MCP 组件，跳过启动"
+          return 0
+      fi
       mcpEmbeddedEnabled=$(get_property "mcp.embedded.enabled")
       if [[ "${mcpEmbeddedEnabled}" == "true" ]]; then
           log_info "启动内置 MCP 服务 ..."
@@ -57,6 +61,10 @@ start_mcp_after_cordys() {
 }
 
 start_cockpit_after_cordys() {
+      if [ ! -f /app/cockpit/bundle/http/server.mjs ]; then
+          log_info "未内置 Cockpit 组件，跳过启动"
+          return 0
+      fi
       cockpitEmbeddedEnabled=$(get_property "cockpit.embedded.enabled")
       if [[ "${cockpitEmbeddedEnabled}" == "true" ]]; then
           log_info "启动内置 Cockpit 服务 ..."

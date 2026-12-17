@@ -8,6 +8,7 @@ import cn.cordys.crm.contract.service.ContractService;
 import cn.cordys.crm.opportunity.service.OpportunityQuotationService;
 import cn.cordys.crm.order.service.OrderService;
 import cn.cordys.crm.system.domain.Parameter;
+import cn.cordys.crm.system.service.EducationCustomizationService;
 import cn.cordys.crm.system.service.MessageNotificationService;
 import cn.cordys.crm.system.service.ModuleFieldExtService;
 import cn.cordys.crm.system.service.ModuleFieldService;
@@ -54,6 +55,8 @@ public class DataInitService {
     private OrderService orderService;
     @Resource
     private MessageNotificationService messageNotificationService;
+    @Resource
+    private EducationCustomizationService educationCustomizationService;
 
     public void initOneTime() {
         RLock lock = redisson.getLock("init_data_lock");
@@ -94,6 +97,10 @@ public class DataInitService {
             initOneTime(moduleFormService::initInternalDetailTabs, "init.clue.transition.detail.tab");
             initOneTime(moduleFormService::initChangeLogTabs, "init.change.log.detail.tab");
             initOneTime(messageNotificationService::modifyMessageNotification, "modify.message.notification");
+            // 教育行业定制：扩展字段、内置选项与商机阶段
+            initOneTime(educationCustomizationService::initEducationFields, "init.education.fields");
+            initOneTime(educationCustomizationService::initEducationOptions, "init.education.options");
+            initOneTime(educationCustomizationService::initEducationStages, "init.education.stages");
         } finally {
             lock.unlock();
         }
