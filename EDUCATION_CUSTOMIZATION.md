@@ -41,6 +41,7 @@
 ### 5. 跟进记录
 - 跟进方式：上门拜访 / 电话 / 微信 / 邮件 / 视频会议 / 入校宣讲 / 方案汇报 / 其他
 - 新增：下一步动作、下次跟进日期、阶段。
+- 联系人字段按所选“客户名称”过滤，只显示该客户名下的联系人（例如选择“四川职业技术学院”时只显示李雪、王钢）。
 
 ### 6. 商机阶段（保留原阶段 ID，兼容存量数据）
 | 阶段 | 赢率 |
@@ -53,14 +54,14 @@
 | 赢单 | 100% |
 | 输单 | 0% |
 
-### 6. 仪表盘
+### 7. 仪表盘
 - 仪表盘属于企业版功能，本定制版已移除仪表盘菜单、路由及模块配置入口。
 
 ## 二、实现方式
 
 - `backend/crm/src/main/resources/form/field.json`：新装环境的默认字段与扩展字段（扩展字段标记 `ext_ver: edu-1.0`）。
-- `EducationCustomizationService`：已有环境启动时一次性补充扩展字段、调整内置字段名称/选项、调整商机阶段；`applyEducationV2` 负责删除客户行业与联系人微信字段，并将客户/线索/商机地区字段限制为中国省市；通过 `sys_parameter` 记录执行标记，不会重复执行。
-- `DataInitService`：注册上述一次性初始化任务（`init.education.fields` / `init.education.options` / `init.education.stages` / `init.education.v2`）。
+- `EducationCustomizationService`：已有环境启动时一次性补充扩展字段、调整内置字段名称/选项、调整商机阶段；`applyEducationV2` 负责删除客户行业与联系人微信字段，并将客户/线索/商机地区字段限制为中国省市；`applyFollowContactFilter` 为跟进记录的联系人字段写入按客户过滤的数据源条件；通过 `sys_parameter` 记录执行标记，不会重复执行。
+- `DataInitService`：注册上述一次性初始化任务（`init.education.fields` / `init.education.options` / `init.education.stages` / `init.education.v2` / `init.education.follow.contact.filter`）。
 - `installer/Dockerfile.education`：公开仓库未包含 MCP/Cockpit 闭源组件，定制镜像跳过这两个组件；启动脚本也做了缺失检测。
 - `.github/workflows/education-image.yml`：推送到 `main` 后自动构建并推送镜像到 GHCR。
 

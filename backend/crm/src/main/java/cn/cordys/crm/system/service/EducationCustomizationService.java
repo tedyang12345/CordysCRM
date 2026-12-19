@@ -241,6 +241,50 @@ public class EducationCustomizationService {
     }
 
     /**
+     * 跟进记录的联系人字段按所选客户过滤：只提供该客户名下的联系人
+     */
+    public void applyFollowContactFilter() {
+        for (ModuleForm form : selectFormsByKey(FormKey.FOLLOW_RECORD.getKey())) {
+            LambdaQueryWrapper<ModuleField> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(ModuleField::getFormId, form.getId());
+            List<ModuleField> fields = moduleFieldMapper.selectListByLambda(wrapper);
+            ModuleField customerField = null;
+            ModuleField contactField = null;
+            for (ModuleField field : fields) {
+                if (Strings.CS.equals("recordCustomer", field.getInternalKey())) {
+                    customerField = field;
+                } else if (Strings.CS.equals("recordContact", field.getInternalKey())) {
+                    contactField = field;
+                }
+            }
+            if (customerField == null || contactField == null) {
+                continue;
+            }
+            ModuleFieldBlob blob = moduleFieldBlobMapper.selectByPrimaryKey(contactField.getId());
+            if (blob == null) {
+                continue;
+            }
+            Map<String, Object> prop = JSON.parseMap(blob.getProp());
+            Map<String, Object> condition = new LinkedHashMap<>();
+            condition.put("leftFieldId", "customerId");
+            condition.put("leftFieldType", "DATA_SOURCE");
+            condition.put("operator", "IN");
+            condition.put("matchType", "MATCH_FIELD");
+            condition.put("rightFieldId", customerField.getId());
+            condition.put("rightFieldCustom", false);
+            condition.put("rightFieldCustomValue", "");
+            condition.put("rightFieldType", "DATA_SOURCE");
+            Map<String, Object> combineSearch = new LinkedHashMap<>();
+            combineSearch.put("searchMode", "AND");
+            combineSearch.put("conditions", List.of(condition));
+            prop.put("combineSearch", combineSearch);
+            blob.setProp(JSON.toJSONString(prop));
+            moduleFieldBlobMapper.updateById(blob);
+            evictFormCache(form.getOrganizationId(), FormKey.FOLLOW_RECORD.getKey());
+        }
+    }
+
+    /**
      * 调整默认商机阶段为教育项目销售流程（保留原阶段ID，兼容存量数据）
      */
     public void initEducationStages() {

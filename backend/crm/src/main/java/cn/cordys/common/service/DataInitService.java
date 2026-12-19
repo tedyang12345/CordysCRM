@@ -102,6 +102,7 @@ public class DataInitService {
             initOneTime(educationCustomizationService::initEducationOptions, "init.education.options");
             initOneTime(educationCustomizationService::initEducationStages, "init.education.stages");
             initOneTime(educationCustomizationService::applyEducationV2, "init.education.v2");
+            initOneTime(educationCustomizationService::applyFollowContactFilter, "init.education.follow.contact.filter");
         } finally {
             lock.unlock();
         }

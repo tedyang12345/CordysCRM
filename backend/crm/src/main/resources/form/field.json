@@ -1444,11 +1444,26 @@
                        "mobile":  true
                    },
                    {
-                       "name":  "联系人",
-                       "internalKey":  "recordContact",
-                       "type":  "DATA_SOURCE",
-                       "dataSourceType":  "CONTACT",
-                       "showLabel":  true,
+                        "name":  "联系人",
+                        "internalKey":  "recordContact",
+                        "type":  "DATA_SOURCE",
+                        "dataSourceType":  "CONTACT",
+                        "combineSearch":  {
+                                              "searchMode":  "AND",
+                                              "conditions":  [
+                                                                 {
+                                                                     "leftFieldId":  "customerId",
+                                                                     "leftFieldType":  "DATA_SOURCE",
+                                                                     "operator":  "IN",
+                                                                     "matchType":  "MATCH_FIELD",
+                                                                     "rightFieldId":  "recordCustomer",
+                                                                     "rightFieldCustom":  false,
+                                                                     "rightFieldCustomValue":  "",
+                                                                     "rightFieldType":  "DATA_SOURCE"
+                                                                 }
+                                                             ]
+                                          },
+                        "showLabel":  true,
                        "readable":  true,
                        "editable":  true,
                        "fieldWidth":  1,
