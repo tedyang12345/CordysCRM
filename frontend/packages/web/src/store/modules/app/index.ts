@@ -77,10 +77,6 @@ function normalizeTodoStatistic(statistic: AppState['todoStatistic']): AppState[
 
 const defaultModuleConfig = [
   {
-    moduleKey: ModuleConfigEnum.DASHBOARD,
-    enable: true,
-  },
-  {
     moduleKey: ModuleConfigEnum.AGENT,
     enable: true,
   },
@@ -260,13 +256,13 @@ const useAppStore = defineStore('app', {
      */
     async initModuleConfig() {
       try {
-        this.moduleConfigList = await getModuleNavConfigList({
+        const moduleConfigList = await getModuleNavConfigList({
           organizationId: this.orgId,
         });
-        // TODO license 先放开
-        // if (!useLicenseStore().hasLicense()) {
-        //   this.moduleConfigList = this.moduleConfigList.filter((e) => e.moduleKey !== ModuleConfigEnum.DASHBOARD);
-        // }
+        // 教育行业定制：不启用仪表盘模块
+        this.moduleConfigList = moduleConfigList.filter(
+          (e) => e.moduleKey !== ModuleConfigEnum.DASHBOARD
+        );
       } catch (error) {
         // eslint-disable-next-line no-console
         console.log(error);

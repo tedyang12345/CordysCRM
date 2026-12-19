@@ -20,10 +20,6 @@ import type { AppState } from './types';
 
 const defaultModuleConfig = [
   {
-    moduleKey: ModuleConfigEnum.DASHBOARD,
-    enable: true,
-  },
-  {
     moduleKey: ModuleConfigEnum.HOME,
     enable: true,
   },

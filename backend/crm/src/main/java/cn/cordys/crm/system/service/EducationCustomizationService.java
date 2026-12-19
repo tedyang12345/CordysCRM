@@ -144,8 +144,6 @@ public class EducationCustomizationService {
     public void initEducationOptions() {
         // 客户（院校）
         updateField(FormKey.CUSTOMER.getKey(), "customerName", "院校名称", null, null, null);
-        updateField(FormKey.CUSTOMER.getKey(), "customerIndustry", "客户行业",
-                options("教育培训", "1", "职业院校", "2", "普通高校", "3", "其他", "4"), null, null);
         updateField(FormKey.CUSTOMER.getKey(), "customerLevel", "客户等级",
                 options("A-高意向", "1", "B-中意向", "2", "C-低意向", "3"), null, null);
         updateField(FormKey.CUSTOMER.getKey(), "customerType", "客户类型",
@@ -186,6 +184,60 @@ public class EducationCustomizationService {
         updateField(FormKey.FOLLOW_RECORD.getKey(), "recordMethod", "跟进方式",
                 options("上门拜访", "1", "电话", "2", "微信", "3", "邮件", "4",
                         "视频会议", "5", "入校宣讲", "6", "方案汇报", "7", "其他", "8"), null, null);
+    }
+
+    /**
+     * 教育行业定制 v1.1：删除客户行业与联系人微信字段，地区限定为中国省份和直辖市
+     */
+    public void applyEducationV2() {
+        deleteField(FormKey.CUSTOMER.getKey(), "customerIndustry");
+        deleteField(FormKey.CONTACT.getKey(), "contactWechat");
+        updateLocationScope(FormKey.CUSTOMER.getKey(), "customerArea", "CN");
+        updateLocationScope(FormKey.CLUE.getKey(), "clueArea", "CN");
+        updateLocationScope(FormKey.OPPORTUNITY.getKey(), "opportunityArea", "CN");
+    }
+
+    private void deleteField(String formKey, String internalKey) {
+        List<ModuleForm> forms = selectFormsByKey(formKey);
+        for (ModuleForm form : forms) {
+            LambdaQueryWrapper<ModuleField> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(ModuleField::getFormId, form.getId());
+            List<ModuleField> fields = moduleFieldMapper.selectListByLambda(wrapper);
+            for (ModuleField field : fields) {
+                if (!Strings.CS.equals(field.getInternalKey(), internalKey)) {
+                    continue;
+                }
+                moduleFieldBlobMapper.deleteByPrimaryKey(field.getId());
+                moduleFieldMapper.deleteByPrimaryKey(field.getId());
+                evictFormCache(form.getOrganizationId(), formKey);
+            }
+        }
+    }
+
+    private void updateLocationScope(String formKey, String internalKey, String scope) {
+        List<ModuleForm> forms = selectFormsByKey(formKey);
+        for (ModuleForm form : forms) {
+            LambdaQueryWrapper<ModuleField> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(ModuleField::getFormId, form.getId());
+            List<ModuleField> fields = moduleFieldMapper.selectListByLambda(wrapper);
+            for (ModuleField field : fields) {
+                if (!Strings.CS.equals(field.getInternalKey(), internalKey)) {
+                    continue;
+                }
+                ModuleFieldBlob blob = moduleFieldBlobMapper.selectByPrimaryKey(field.getId());
+                if (blob == null) {
+                    continue;
+                }
+                Map<String, Object> prop = JSON.parseMap(blob.getProp());
+                if (Strings.CS.equals(scope, String.valueOf(prop.get("scope")))) {
+                    continue;
+                }
+                prop.put("scope", scope);
+                blob.setProp(JSON.toJSONString(prop));
+                moduleFieldBlobMapper.updateById(blob);
+                evictFormCache(form.getOrganizationId(), formKey);
+            }
+        }
     }
 
     /**

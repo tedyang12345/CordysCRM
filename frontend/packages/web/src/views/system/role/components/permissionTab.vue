@@ -182,7 +182,6 @@
     CLUE_MANAGEMENT: ModuleConfigEnum.CLUE_MANAGEMENT,
     OPPORTUNITY_MANAGEMENT: ModuleConfigEnum.BUSINESS_MANAGEMENT,
     PRODUCT_MANAGEMENT: ModuleConfigEnum.PRODUCT_MANAGEMENT,
-    DASHBOARD_MANAGEMENT: ModuleConfigEnum.DASHBOARD,
     AGENT_MANAGEMENT: ModuleConfigEnum.AGENT,
     TENDER_MANAGEMENT: ModuleConfigEnum.TENDER,
     CONTRACT_MANAGEMENT: ModuleConfigEnum.CONTRACT,
@@ -213,7 +212,7 @@
   function transferData(permissions: PermissionTreeNode[], isNew = false) {
     const isEnterprise = licenseStore.hasLicense();
 
-    sortPermissionModules(permissions).forEach((item) => {
+    sortPermissionModules(permissions.filter((item) => item.id !== 'DASHBOARD_MANAGEMENT')).forEach((item) => {
       if (!isEnterprise && item.license) return;
 
       const children = isEnterprise ? item.children || [] : item.children?.filter((child) => !child.license) || [];

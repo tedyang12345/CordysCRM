@@ -30,33 +30,6 @@
                          "mobile":  true
                      },
                      {
-                         "name":  "客户行业",
-                         "internalKey":  "customerIndustry",
-                         "type":  "SELECT",
-                         "showLabel":  true,
-                         "readable":  true,
-                         "editable":  true,
-                         "fieldWidth":  1,
-                         "options":  [
-                                         {
-                                             "label":  "教育培训",
-                                             "value":  "1"
-                                         },
-                                         {
-                                             "label":  "职业院校",
-                                             "value":  "2"
-                                         },
-                                         {
-                                             "label":  "普通高校",
-                                             "value":  "3"
-                                         },
-                                         {
-                                             "label":  "其他",
-                                             "value":  "4"
-                                         }
-                                     ]
-                     },
-                     {
                          "name":  "客户等级",
                          "internalKey":  "customerLevel",
                          "type":  "SELECT",
@@ -210,6 +183,7 @@
                          "internalKey":  "customerArea",
                          "type":  "LOCATION",
                          "locationType":  "detail",
+                         "scope":  "CN",
                          "showLabel":  true,
                          "readable":  true,
                          "editable":  true,
@@ -632,10 +606,11 @@
                      "titleColor":  "#323535"
                  },
                  {
-                     "name":  "地区",
-                     "internalKey":  "clueArea",
-                     "type":  "LOCATION",
-                     "locationType":  "detail",
+                        "name":  "地区",
+                        "internalKey":  "clueArea",
+                        "type":  "LOCATION",
+                        "locationType":  "detail",
+                        "scope":  "CN",
                      "showLabel":  true,
                      "readable":  true,
                      "editable":  true,
@@ -917,10 +892,11 @@
                             "titleColor":  "#323535"
                         },
                         {
-                            "name":  "地区",
-                            "internalKey":  "opportunityArea",
-                            "type":  "LOCATION",
-                            "locationType":  "detail",
+                       "name":  "地区",
+                       "internalKey":  "opportunityArea",
+                       "type":  "LOCATION",
+                       "locationType":  "detail",
+                       "scope":  "CN",
                             "showLabel":  true,
                             "readable":  true,
                             "editable":  true,
@@ -1371,18 +1347,8 @@
                         "ext_ver":  "edu-1.0",
                         "optionSource":  "custom"
                     },
-                    {
-                        "name":  "微信",
-                        "internalKey":  "contactWechat",
-                        "type":  "INPUT",
-                        "showLabel":  true,
-                        "readable":  true,
-                        "editable":  true,
-                        "fieldWidth":  1,
-                        "ext_ver":  "edu-1.0"
-                    },
-                    {
-                        "name":  "备注",
+                     {
+                         "name":  "备注",
                         "internalKey":  "contactRemark",
                         "type":  "TEXTAREA",
                         "showLabel":  true,

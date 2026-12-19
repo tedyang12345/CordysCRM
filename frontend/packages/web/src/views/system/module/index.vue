@@ -151,11 +151,6 @@
       icon: 'iconicon_set_up',
     },
     {
-      label: t('menu.dashboard'),
-      key: ModuleConfigEnum.DASHBOARD,
-      icon: 'iconicon_dashboard1',
-    },
-    {
       label: t('module.agent'),
       key: ModuleConfigEnum.AGENT,
       icon: 'iconicon_bot',

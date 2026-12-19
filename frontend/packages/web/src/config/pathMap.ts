@@ -56,11 +56,6 @@ export const pathMap: PathMapItem[] = [
     ],
   },
   {
-    key: 'DASHBOARD',
-    locale: 'menu.dashboard',
-    route: AppRouteEnum.DASHBOARD_INDEX,
-  },
-  {
     key: 'AGENT',
     locale: 'menu.agent',
     route: AppRouteEnum.AGENT_INDEX,

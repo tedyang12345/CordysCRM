@@ -101,6 +101,7 @@ public class DataInitService {
             initOneTime(educationCustomizationService::initEducationFields, "init.education.fields");
             initOneTime(educationCustomizationService::initEducationOptions, "init.education.options");
             initOneTime(educationCustomizationService::initEducationStages, "init.education.stages");
+            initOneTime(educationCustomizationService::applyEducationV2, "init.education.v2");
         } finally {
             lock.unlock();
         }
